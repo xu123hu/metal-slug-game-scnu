@@ -475,6 +475,98 @@ git reset --soft HEAD~1
 git reset --hard HEAD~1
 ```
 
+### 8.3 删除仓库中的文件
+
+当仓库中有一些不需要的文件或文件夹时，可以按以下方法操作。
+
+#### 方法一：从仓库和磁盘同时删除
+
+```bash
+# 删除单个文件（从 git 和磁盘同时移除）
+git rm 文件名.txt
+
+# 删除文件夹（从 git 和磁盘同时移除）
+git rm -r 文件夹名
+
+# 提交删除
+git commit -m "移除不需要的文件"
+
+# 推送到 GitHub
+git push origin main
+```
+
+#### 方法二：只从仓库移除，本地保留
+
+如果只想让文件不出现在 GitHub 上，但本地磁盘还想保留：
+
+```bash
+# 只从 git 中移除，不删磁盘文件
+git rm -r --cached 文件夹名
+
+# 提交
+git commit -m "从仓库移除文件夹"
+
+# 推送到 GitHub
+git push origin main
+```
+
+#### 方法三：用 .gitignore 防止文件被追踪
+
+如果某些文件以后都不想提交到仓库，可以在项目根目录创建 `.gitignore` 文件：
+
+```bash
+# 在项目根目录创建 .gitignore 文件
+touch .gitignore
+```
+
+然后在 `.gitignore` 文件中写上要忽略的文件或文件夹：
+
+```
+# 忽略某个文件夹
+不需要的文件夹/
+
+# 忽略某种类型的文件
+*.log
+*.tmp
+
+# 忽略某个具体文件
+config.local
+```
+
+> **注意**：`.gitignore` 只对还没有被追踪的文件生效。如果文件已经被 git 追踪了，需要先执行 `git rm -r --cached 文件名` 停止追踪，`.gitignore` 才会对它生效。
+
+```bash
+# 让已经被追踪的文件不再被追踪
+git rm -r --cached 不需要的文件夹
+
+# 提交
+git add .gitignore
+git commit -m "添加 .gitignore，忽略不需要的文件"
+git push origin main
+```
+
+#### 方法四：查看当前忽略规则
+
+```bash
+# 查看哪些文件被忽略了
+git status --ignored
+```
+
+#### 方法五：恢复误删的文件
+
+如果不小心删除了文件，可以通过以下方法恢复：
+
+```bash
+# 1. 查看操作历史，找到删除前的提交
+git reflog
+
+# 2. 用 cherry-pick 恢复那个提交
+ngit cherry-pick <提交哈希>
+
+# 3. 推送恢复的文件
+git push origin main
+```
+
 ---
 
 ## 九、命令速查表
@@ -522,6 +614,18 @@ git reset --hard HEAD~1
 | `git merge 分支名` | 合并指定分支到当前分支 |
 | `git branch -d 分支名` | 删除已合并分支 |
 | `git branch -D 分支名` | 强制删除分支 |
+
+### 文件删除
+
+| 命令 | 作用 |
+|------|------|
+| `git rm 文件名` | 从 git 和磁盘同时删除文件 |
+| `git rm -r 文件夹名` | 从 git 和磁盘同时删除文件夹 |
+| `git rm -r --cached 文件名` | 只从 git 移除，保留本地文件 |
+| `git rm -r --cached 文件夹名` | 只从 git 移除文件夹，保留本地 |
+| `.gitignore` | 配置不想追踪的文件/文件夹 |
+| `git reflog` | 查看操作历史，用于恢复误删 |
+| `git cherry-pick <哈希>` | 恢复指定的提交 |
 
 ---
 
