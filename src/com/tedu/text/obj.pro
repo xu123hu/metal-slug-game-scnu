@@ -1,0 +1,11 @@
+play=com.tedu.element.Player
+enemy=com.tedu.element.Enemy
+knife_enemy=com.tedu.element.KnifeEnemy
+player_bullet=com.tedu.element.PlayerBullet
+enemy_bullet=com.tedu.element.EnemyBullet
+explosion=com.tedu.element.Explosion
+bomb=com.tedu.element.Bomb
+boss=com.tedu.element.Boss
+background=com.tedu.element.Background
+hostage=com.tedu.element.Hostage
+plane=com.tedu.element.Plane
